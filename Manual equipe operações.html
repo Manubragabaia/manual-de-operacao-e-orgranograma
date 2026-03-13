@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Operações — iGreen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #0f2419;
+  --deep: #172e20;
+  --mid: #1e4530;
+  --accent: #3dba7a;
+  --lime: #a8e063;
+  --muted: #8aad95;
+  --bg: #f0f7f3;
+  --card: #ffffff;
+  --border: #a8c8b5;
+  --text: #152b1e;
+  --text-soft: #4d7060;
+  --blue: #2a7abf;
+  --gold: #b07d2a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--forest);
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(61,186,122,0.18) 0%, transparent 70%);
+}
+.header-inner { max-width: 980px; margin: auto; position: relative; z-index: 1; }
+.header-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(61,186,122,0.15); border: 1px solid rgba(61,186,122,0.3);
+  color: var(--accent); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+}
+.header-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.header h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(28px, 5vw, 44px); font-weight: 800;
+  color: white; line-height: 1.1; margin-bottom: 10px;
+}
+.header h1 span { color: var(--accent); }
+.header-sub { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+.gestor-card {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 14px 22px;
+}
+.gestor-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--lime));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; color: var(--forest);
+}
+.gestor-info small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.gestor-info strong { color: white; font-size: 15px; }
+
+/* ── NAV ── */
+.nav-wrap {
+  background: var(--deep);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner { max-width: 980px; margin: auto; display: flex; gap: 4px; padding: 10px 16px; }
+.tab-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 16px; border: none; border-radius: 10px; background: transparent;
+  color: var(--muted); font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s ease; white-space: nowrap;
+}
+.tab-btn:hover { background: rgba(255,255,255,0.06); color: white; }
+.tab-btn.active { background: var(--accent); color: var(--forest); }
+.tab-btn .tab-icon { font-size: 16px; }
+
+/* ── MAIN ── */
+.main { max-width: 980px; margin: 28px auto; padding: 0 20px 60px; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── OVERVIEW ── */
+.overview-intro { text-align: center; margin-bottom: 32px; }
+.overview-intro p { font-size: 14px; color: var(--text-soft); }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.overview-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px 24px 22px; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative; overflow: hidden;
+}
+.overview-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(to right, var(--accent), var(--lime));
+  opacity: 0; transition: opacity 0.2s;
+}
+.overview-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,36,25,0.12); border-color: var(--accent); }
+.overview-card:hover::before { opacity: 1; }
+.ov-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(61,186,122,0.12); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; }
+.ov-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.ov-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 16px; line-height: 1.2; }
+.ov-analysts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.ov-analyst { display: flex; align-items: center; gap: 10px; }
+.ov-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--lime)); display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 11px; color: var(--forest); flex-shrink: 0; }
+.ov-analyst-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.ov-cta { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+.ov-cta svg { transition: transform 0.2s; }
+.overview-card:hover .ov-cta svg { transform: translateX(4px); }
+
+/* ── SECTOR HEADER ── */
+.sector-header {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--mid); border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;
+}
+.sector-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--lime)); display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; color: var(--forest); flex-shrink: 0; }
+.sector-info small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+.sector-info strong { color: white; font-size: 17px; font-family: 'Bricolage Grotesque', sans-serif; }
+
+.objective {
+  background: linear-gradient(135deg, rgba(61,186,122,0.08), rgba(168,224,99,0.04));
+  border: 1px solid rgba(61,186,122,0.35); border-left: 4px solid var(--accent);
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;
+  font-size: 14px; line-height: 1.7; color: var(--text-soft);
+}
+.objective strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ── TWO-COLUMN LAYOUT ── */
+.sector-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+
+/* ── PANEL HEADER (shared by both sides) ── */
+.panel-header {
+  background: #f0f9f4;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+}
+.panel-header h3 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* ── LEFT: RESPONSIBILITIES ── */
+.resp-panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.resp-panel-header { padding: 14px 20px; border-bottom: 1px solid var(--border); background: #f0f9f4; }
+.resp-panel-header h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
+.resp-panel-body { padding: 8px 0; }
+.resp-group { border-bottom: 1px solid var(--border); }
+.resp-group:last-child { border-bottom: none; }
+.resp-group-title { padding: 12px 20px 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.resp-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 7px 20px; font-size: 13px; color: var(--text-soft);
+  line-height: 1.5; transition: background 0.15s;
+}
+.resp-item:hover { background: #f5fbf7; }
+.resp-item::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; }
+
+/* ── RIGHT: REPORTS ── */
+.reports-panel { display: flex; flex-direction: column; gap: 12px; }
+.report-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: box-shadow 0.2s; }
+.report-card:hover { box-shadow: 0 6px 20px rgba(15,36,25,0.1); }
+.report-card.semanal  { border-top: 3px solid var(--accent); }
+.report-card.quinzenal{ border-top: 3px solid var(--blue); }
+.report-card.mensal   { border-top: 3px solid var(--gold); }
+.report-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid var(--border); }
+.freq-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; white-space: nowrap; }
+.freq-pill.semanal   { background: rgba(61,186,122,0.14); color: #1a6640; }
+.freq-pill.quinzenal { background: rgba(42,122,191,0.14); color: #1a4d7a; }
+.freq-pill.mensal    { background: rgba(176,125,42,0.14); color: #7a5010; }
+.report-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); }
+.report-body { padding: 12px 16px; }
+.report-subgroup { margin-bottom: 10px; }
+.report-subgroup:last-child { margin-bottom: 0; }
+.report-subgroup-title { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 5px; }
+.report-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12.5px; color: var(--text-soft); line-height: 1.45; padding: 3px 0;
+}
+.report-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 6px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .sector-layout { grid-template-columns: 1fr; }
+  .tab-btn span.tab-label { display: none; }
+  .header { padding: 32px 20px 28px; }
+  .main { padding: 0 14px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-label">Manual Interno</div>
+    <h1>Setor de <span>Operações</span></h1>
+    <p class="header-sub">Estrutura organizacional, responsabilidades e relatórios</p>
+    <div class="gestor-card">
+      <div class="gestor-avatar">PV</div>
+      <div class="gestor-info">
+        <small>Gestor Responsável</small>
+        <strong>Paulo Victor</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="openTab(event,'overview')">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">Visão Geral</span>
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'base')">
+      <span class="tab-icon">📊</span>
+      <span class="tab-label">Análise de Bases</span>
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'fat')">
+      <span class="tab-icon">💳</span>
+      <span class="tab-label">Faturamento</span>
+    </button>
+    <button class="tab-btn" onclick="openTab(event,'dev')">
+      <span class="tab-icon">🔄</span>
+      <span class="tab-label">Devolutivas</span>
+    </button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ═══ VISÃO GERAL ═══ -->
+  <div id="overview" class="panel active">
+    <div class="overview-intro">
+      <p>Selecione um setor para ver as responsabilidades e relatórios detalhados</p>
+    </div>
+    <div class="overview-grid">
+
+      <div class="overview-card" onclick="goToTab('base')">
+        <div class="ov-icon">📊</div>
+        <div class="ov-label">Setor</div>
+        <div class="ov-title">Análise de Bases e Atraso na Injeção</div>
+        <div class="ov-analysts">
+          <div class="ov-analyst">
+            <div class="ov-avatar">TI</div>
+            <span class="ov-analyst-name">Tiago Reis</span>
+          </div>
+        </div>
+        <div class="ov-cta">Ver detalhes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+
+      <div class="overview-card" onclick="goToTab('fat')">
+        <div class="ov-icon">💳</div>
+        <div class="ov-label">Setor</div>
+        <div class="ov-title">Faturamento e Boletos</div>
+        <div class="ov-analysts">
+          <div class="ov-analyst">
+            <div class="ov-avatar">PE</div>
+            <span class="ov-analyst-name">Pedro Paulo</span>
+          </div>
+        </div>
+        <div class="ov-cta">Ver detalhes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+
+      <div class="overview-card" onclick="goToTab('dev')">
+        <div class="ov-icon">🔄</div>
+        <div class="ov-label">Setor</div>
+        <div class="ov-title">Time de Devolutivas</div>
+        <div class="ov-analysts">
+          <div class="ov-analyst">
+            <div class="ov-avatar">GA</div>
+            <span class="ov-analyst-name">Gabriela Souza</span>
+          </div>
+        </div>
+        <div class="ov-cta">Ver detalhes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ ANÁLISE DE BASES ═══ -->
+  <div id="base" class="panel">
+
+    <div class="sector-header">
+      <div class="sector-avatar">TI</div>
+      <div class="sector-info">
+        <small>Analista Responsável</small>
+        <strong>Tiago Reis — Análise de Bases e Atraso na Injeção</strong>
+      </div>
+    </div>
+
+    <div class="sector-layout">
+
+      <!-- ESQUERDA: RESPONSABILIDADES -->
+      <div class="resp-panel">
+        <div class="resp-panel-header"><h3>Responsabilidades</h3></div>
+        <div class="resp-panel-body">
+
+          <div class="resp-group">
+            <div class="resp-group-title">Atraso na Injeção</div>
+            <div class="resp-item">Analisar a base das fornecedoras e identificar todos os clientes que estão com atraso na injeção</div>
+          </div>
+
+          <div class="resp-group">
+            <div class="resp-group-title">Identificação de Clientes Represados</div>
+            <div class="resp-item">Identificar clientes represados</div>
+            <div class="resp-item">Verificar se os clientes validados Comerc já estão com o flag de "Enviado Comerc"</div>
+            <div class="resp-item">Verificar se todos os clientes validados da Thopen já estão presentes na base deles</div>
+            <div class="resp-item">Realizar realocação de clientes represados ou que não irão receber energia</div>
+          </div>
+
+          <div class="resp-group">
+            <div class="resp-group-title">Devolutivas da Fornecedora</div>
+            <div class="resp-item">Fazer triagem das devolutivas dadas por Comerc e Thopen</div>
+            <div class="resp-item">Encaminhar devolutivas para o time de devolutivas tratar</div>
+            <div class="resp-item">Reenviar para a fornecedora os clientes resolvidos pelo time de devolutivas</div>
+            <div class="resp-item">Exemplo: solicitar ao TI importar novamente clientes da Comerc após atualização de instalação</div>
+          </div>
+
+          <div class="resp-group">
+            <div class="resp-group-title">Conciliação de Base</div>
+            <div class="resp-item">Solicitar à fornecedora a base atualizada de clientes com status</div>
+            <div class="resp-item">Alinhar com a base interna da empresa</div>
+            <div class="resp-item">Garantir que o que está cancelado na fornecedora também esteja cancelado na base interna</div>
+          </div>
+
+          <div class="resp-group">
+            <div class="resp-group-title">Suporte a Outros Setores</div>
+            <div class="resp-item">Retirar dúvidas de outros setores referentes ao status do cliente na fornecedora</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DIREITA: RELATÓRIOS -->
+      <div class="reports-panel">
+
+        <div class="panel-header"><h3>Relatórios</h3></div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Acompanhamento de Base</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Total de clientes enviados para as fornecedoras no período</div>
+            <div class="report-item">Atualização de status dos clientes nas fornecedoras</div>
+            <div class="report-item">Taxa de conversão de pendente para apto</div>
+            <div class="report-item">Exemplo: clientes que saíram de pré-venda para venda na Thopen</div>
+          </div>
+        </div>
+
+        <div class="report-card quinzenal">
+          <div class="report-header">
+            <span class="freq-pill quinzenal">Quinzenal</span>
+            <div class="report-title">Atraso na Injeção</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Relatório com a quantidade de clientes com atraso na injeção</div>
+            <div class="report-item">Separação por faixas de atraso: 0–30 dias, 31–60 dias, 61–90 dias, 91–120 dias, mais de 120 dias</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Compilação e Melhorias</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Compilação dos dados do relatório semanal</div>
+            <div class="report-item">Principais gargalos identificados por tópico</div>
+            <div class="report-item">Propostas de soluções de melhoria para cada gargalo identificado</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FATURAMENTO ═══ -->
+  <div id="fat" class="panel">
+
+    <div class="sector-header">
+      <div class="sector-avatar">PE</div>
+      <div class="sector-info">
+        <small>Analista Responsável</small>
+        <strong>Pedro Paulo — Faturamento e Boletos</strong>
+      </div>
+    </div>
+
+    <div class="objective">
+      <strong>Objetivo</strong>
+      Acompanhar toda a parte de faturamento dos clientes, identificar se os clientes estão recebendo seus boletos nos dias corretos e se está sendo injetada a quantidade correta de kWh para eles.
+    </div>
+
+    <div class="sector-layout">
+
+      <!-- ESQUERDA: RESPONSABILIDADES -->
+      <div class="resp-panel">
+        <div class="resp-panel-header"><h3>Responsabilidades</h3></div>
+        <div class="resp-panel-body">
+
+          <div class="resp-group">
+            <div class="resp-group-title">Análise dos Boletos</div>
+            <div class="resp-item">Analisar clientes que já recebem injeção e não possuem boletos no backoffice</div>
+            <div class="resp-item">Analisar clientes que não recebem injeção e possuem boleto gerado</div>
+            <div class="resp-item">Verificar clientes com boletos no backoffice: boletos faltando ou a mais</div>
+            <div class="resp-item">Conferir se o boleto está com o desconto correto, logo da Igreen e informações corretas</div>
+          </div>
+
+          <div class="resp-group">
+            <div class="resp-group-title">API de Recebíveis</div>
+            <div class="resp-item">Acompanhar a API de recebíveis para corrigir possíveis erros</div>
+            <div class="resp-item">Processar novamente os boletos quando necessário</div>
+          </div>
+
+          <div class="resp-group">
+            <div class="resp-group-title">Cobranças Indevidas</div>
+            <div class="resp-item">Analisar clientes com cancelamento solicitado há mais de 90 dias</div>
+            <div class="resp-item">Identificar clientes que ainda recebem boletos de injeção da fornecedora</div>
+          </div>
+
+          <div class="resp-group">
+            <div class="resp-group-title">Análise de Injeção</div>
+            <div class="resp-item">Verificar se clientes que já recebem injeção estão recebendo energia referente ao consumo do mês</div>
+            <div class="resp-item">Identificar clientes que recebem menos kWh do que deveriam</div>
+            <div class="resp-item">Registrar kWh recebido e quanto deveriam receber</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DIREITA: RELATÓRIOS -->
+      <div class="reports-panel">
+
+        <div class="panel-header"><h3>Relatórios</h3></div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Cobrança Indevida</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Clientes com cancelamento há mais de 90 dias</div>
+            <div class="report-item">Quantidade de clientes afetados</div>
+            <div class="report-item">Quantidade de boletos emitidos indevidamente</div>
+            <div class="report-item">Valor por cliente</div>
+            <div class="report-item">Valor total de cobrança indevida</div>
+          </div>
+        </div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Análise de Injeção vs Consumo</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Clientes que recebem injeção inferior ao consumo</div>
+            <div class="report-item">Quantidade de clientes afetados</div>
+            <div class="report-item">kWh recebido por cliente</div>
+            <div class="report-item">kWh que deveriam receber</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Compilação e Melhorias</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Compilação de todos os dados do relatório semanal</div>
+            <div class="report-item">Principais gargalos identificados</div>
+            <div class="report-item">Propostas de melhoria para cada gargalo identificado</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DEVOLUTIVAS ═══ -->
+  <div id="dev" class="panel">
+
+    <div class="sector-header">
+      <div class="sector-avatar">GA</div>
+      <div class="sector-info">
+        <small>Analista Responsável</small>
+        <strong>Gabriela Souza — Time de Devolutivas</strong>
+      </div>
+    </div>
+
+    <div class="objective">
+      <strong>Objetivo</strong>
+      Tratar todas as devolutivas enviadas pelas fornecedoras para que os clientes estejam aptos a receber a injeção de energia e o desconto em sua fatura.
+    </div>
+
+    <div class="sector-layout">
+
+      <div class="resp-panel">
+        <div class="resp-panel-header"><h3>Responsabilidades</h3></div>
+        <div class="resp-panel-body">
+          <div class="resp-group">
+            <div class="resp-group-title">Atividades Operacionais</div>
+            <div class="resp-item">Corrigir clientes separados com erros pela Análise de Base</div>
+            <div class="resp-item">Tratar devolutivas recebidas da fornecedora</div>
+            <div class="resp-item">Mapear principais devolutivas, quantidade de cada uma e propor soluções para diminuí-las</div>
+            <div class="resp-item">Auxiliar o time de Análise de Base na conciliação da base da fornecedora com o BackOffice</div>
+            <div class="resp-item">Demandas operacionais do setor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reports-panel">
+        <div class="panel-header"><h3>Relatórios</h3></div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Devolutivas por Fornecedora</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade total de devolutivas separada por fornecedora</div>
+            <div class="report-item">Valor total de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Clientes com Devolutiva</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade de clientes com devolutivas</div>
+            <div class="report-item">Valor total de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Top 3 Devolutivas</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Principais devolutivas rankeadas</div>
+            <div class="report-item">Quantidade de cada uma</div>
+            <div class="report-item">Valor de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Reprovados</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade de clientes reprovados</div>
+            <div class="report-item">Motivo</div>
+            <div class="report-item">Valor total de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card semanal">
+          <div class="report-header">
+            <span class="freq-pill semanal">Semanal</span>
+            <div class="report-title">Reemitidos</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade reemitida</div>
+            <div class="report-item">Motivo</div>
+            <div class="report-item">Valor de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Devolutivas por Fornecedora</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade total separada por fornecedora</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Clientes com Devolutiva</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade de clientes</div>
+            <div class="report-item">Valor total de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Reemitidos</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade reemitida</div>
+            <div class="report-item">Motivo</div>
+            <div class="report-item">Valor total de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Reprovados / Cancelados</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Quantidade</div>
+            <div class="report-item">Motivo</div>
+            <div class="report-item">Valor total de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Top 3 Devolutivas</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Principais devolutivas rankeadas</div>
+            <div class="report-item">Quantidade</div>
+            <div class="report-item">Valor de kWh</div>
+          </div>
+        </div>
+
+        <div class="report-card mensal">
+          <div class="report-header">
+            <span class="freq-pill mensal">Mensal</span>
+            <div class="report-title">Gargalos e Melhorias</div>
+          </div>
+          <div class="report-body">
+            <div class="report-item">Maior gargalo identificado</div>
+            <div class="report-item">Proposta de melhoria para cada gargalo</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openTab(evt, tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function goToTab(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  const map = { base: 1, fat: 2, dev: 3 };
+  document.querySelectorAll('.tab-btn')[map[tab]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
